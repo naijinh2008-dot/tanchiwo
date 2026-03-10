@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>贪吃我</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- BGM -->
+  <audio id="bgm" src="assets/12281523.wav" loop preload="auto"></audio>
+
+  <!-- HUD -->
+  <div id="hud">
+    <div class="title">🐍 贪吃我</div>
+    <div class="scores">
+      <div class="score-box">
+        <div class="label">当前分数</div>
+        <div class="value" id="scoreDisplay">0</div>
+      </div>
+      <div class="score-box">
+        <div class="label">最高纪录</div>
+        <div class="value" id="bestDisplay">0</div>
+      </div>
+    </div>
+    <span id="diffBadge">普通</span>
+    <div id="aiStatus"></div>
+    <div class="speed-bar">
+      速度
+      <div class="bar-track"><div class="bar-fill" id="speedBar" style="width:10%"></div></div>
+      <span id="speedLevel">1</span>/10
+    </div>
+    <button id="musicBtn" title="切换音乐" onclick="toggleMusic()">🎵</button>
+  </div>
+
+  <!-- Canvas -->
+  <div id="canvas-wrap">
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Start Screen -->
+    <div class="overlay" id="startScreen">
+      <h1>贪吃我</h1>
+      <p>吃掉所有作业，越吃越强！<br>小心人机抢食，坚持到最后！</p>
+
+      <img id="avatarPreview" src="" alt="👤" onerror="this.style.display='none'">
+      <div class="upload-hint" onclick="document.getElementById('fileInput').click()">点击上传你的头像</div>
+      <input type="file" id="fileInput" accept="image/*">
+
+      <!-- Difficulty selector -->
+      <div class="diff-row">
+        <span class="row-label">选择难度</span>
+        <div class="diff-btns">
+          <button class="diff-btn" data-d="easy">😊 简单</button>
+          <button class="diff-btn active" data-d="normal">😐 普通</button>
+          <button class="diff-btn" data-d="hard">😤 困难</button>
+        </div>
+        <span id="diffDesc"></span>
+      </div>
+
+      <button class="btn btn-primary" id="startBtn">开始游戏</button>
+      <p style="font-size:12px;color:#555">↑↓←→ 或 WASD 控制方向 · 空格暂停</p>
+    </div>
+
+    <!-- Pause Screen -->
+    <div class="overlay" id="pauseScreen" style="display:none">
+      <h2>⏸ 暂停中</h2>
+      <p>按空格键或点击按钮继续游戏</p>
+      <button class="btn btn-primary" id="resumeBtn">继续游戏</button>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div class="overlay" id="gameOverScreen" style="display:none">
+      <h2>游戏结束</h2>
+      <div class="stats">
+        <div class="stat"><div class="sv" id="finalScore">0</div><div class="sl">本局分数</div></div>
+        <div class="stat"><div class="sv" id="finalBest">0</div><div class="sl">历史最高</div></div>
+        <div class="stat"><div class="sv" id="finalEaten">0</div><div class="sl">吃掉作业</div></div>
+        <div class="stat"><div class="sv" id="finalDiff" style="font-size:20px">普通</div><div class="sl">难度</div></div>
+      </div>
+      <div style="display:flex;gap:12px">
+        <button class="btn btn-primary" id="restartBtn">再来一局</button>
+        <button class="btn btn-secondary" id="changeAvatarBtn">更换头像</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile DPad -->
+  <div id="dpad">
+    <button id="dUp">▲</button>
+    <button id="dLeft">◀</button>
+    <button id="dRight">▶</button>
+    <button id="dDown">▼</button>
+  </div>
+
+  <!-- Scripts: config → audio → ai → render → game -->
+  <script src="js/config.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/game.js"></script>
+
+</body>
+</html>
